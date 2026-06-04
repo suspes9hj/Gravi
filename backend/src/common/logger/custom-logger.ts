@@ -4,6 +4,11 @@ import { LoggerService, Injectable, LogLevel } from '@nestjs/common';
 export class CustomLogger implements LoggerService {
   private context?: string;
 
+  
+  constructor(context?: string) {
+    this.context = context;
+  }
+
   log(message: any, context?: string) {
     this.printMessage(message, 'LOG', context);
   }
@@ -29,8 +34,8 @@ export class CustomLogger implements LoggerService {
 
   private printMessage(message: any, level: string, context?: string) {
     const timestamp = new Date().toISOString();
-    const ctx = context || this.context || 'Application';
     
+    const ctx = context || this.context || 'Application';
     
     console.log(`[${timestamp}] [${level}] [${ctx}] ${message}`);
   }
